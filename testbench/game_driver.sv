@@ -1,0 +1,33 @@
+class game_driver extends uvm_driver#(game_seq_item);
+	`uvm_component_utils(game_driver)
+	virtual game_interface vif;
+	localparam int per_frame_clks=420000;
+  int frame_count=0;
+	function new(string name,uvm_component parent);
+		super.new(name,parent);
+	endfunction
+	function void build_phase(uvm_phase phase);
+		super.build_phase(phase);
+		if(!uvm_config_db#(virtual game_interface)::get(this,"","vif",vif))
+			`uvm_fatal("NOVIF","virtual interface not found in config_db")
+          `uvm_info(get_name(),"IN BUILD PHASE",UVM_MEDIUM)
+	endfunction
+	task run_phase(uvm_phase phase);
+		vif.drv_cb.ena<=1'b1;
+		vif.drv_cb.ui_in<=8'h00;
+		vif.drv_cb.uio_in<=8'h00;
+		wait(vif.rst_n===1'b1);
+		forever begin
+			seq_item_port.get_next_item(req);
+			vif.drv_cb.ena<=req.ena;
+			vif.drv_cb.ui_in<={req.ui_unused,req.game_rst,req.dpad};
+			vif.drv_cb.uio_in<=req.uio_in;
+          	frame_count++;
+          	`uvm_info(get_name(),$sformatf("Driving frame(%0d): ena=%0b ui_unused=%03b game_rst=%0b dpad=%04b uio_in=%08b",frame_count,req.ena,req.ui_unused,req.game_rst,req.dpad,req.uio_in),UVM_MEDIUM)
+			repeat(per_frame_clks)@(vif.drv_cb);
+			//hardcoded to wait for 420000 clocks,which is the number of clocks in a frame.need to confirm with design team about exact number of clks
+			//or maybe vsync can be used to wait for the next frame
+			seq_item_port.item_done();
+		end
+	endtask
+endclass
