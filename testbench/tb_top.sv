@@ -32,4 +32,8 @@ module game_tb_top;
         uvm_config_db#(virtual game_interface)::set(null,"*","vif",vif);
         run_test("game_sanity_test");
     end
+    initial begin
+    	$fsdbDumpfile("game.fsdb");
+    	$fsdbDumpvars(0,game_tb_top);
+    end
 endmodule
