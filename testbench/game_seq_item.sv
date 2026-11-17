@@ -5,7 +5,7 @@ class game_seq_item extends uvm_sequence_item;
 	rand bit [3:0]dpad;//{Ui_in[3,2,1,0]}
 	rand bit [7:0]uio_in;
 	rand bit ena;
-	
+	bit rst_n;	
 //outputs
 	logic [1:0]blue,green,red;//{Uo_out[6&2]},{Uo_out[5&1]},{Uo_out[4&0]}
 	logic vsync,hsync;//{Uo_out[7]},{Uo_out[3]}

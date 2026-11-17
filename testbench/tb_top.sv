@@ -1,6 +1,7 @@
 //`timescale 1ns/1ps
 
 `include "game_interface.sv"
+`include "game_globals.sv"
 `include "game_pkg.sv"
 
 module game_tb_top;
