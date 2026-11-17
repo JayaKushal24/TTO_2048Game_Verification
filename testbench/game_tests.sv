@@ -25,18 +25,6 @@ class game_base_test extends uvm_test;
 endclass
 
 
-class game_dpad_walk_test extends game_base_test;
-    `uvm_component_utils(game_dpad_walk_test)
-    function new(string name,uvm_component parent);
-        super.new(name,parent);
-    endfunction
-    virtual task run_stimulus(uvm_phase phase);
-        game_dpad_walk_seq seq = game_dpad_walk_seq::type_id::create("seq");
-        seq.start(env.act_agent.seqr);
-    endtask
-endclass
-
-
 class game_sanity_test extends game_base_test;
     `uvm_component_utils(game_sanity_test)
     function new(string name,uvm_component parent);

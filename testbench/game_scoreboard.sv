@@ -4,18 +4,6 @@ class game_scoreboard extends uvm_scoreboard;
     `uvm_component_utils(game_scoreboard)
     uvm_analysis_imp_act #(game_seq_item, game_scoreboard)act_imp;
     uvm_analysis_imp_pas #(game_seq_item, game_scoreboard)pas_imp;
-
-//colours
-    localparam bit [5:0]COLOR_BLACK=6'b000000;
-    localparam bit [5:0]COLOR_WHITE=6'b111111;
-    localparam bit [5:0]COLOR_GREEN=6'b001001;
-    localparam bit [5:0]COLOR_RED=6'b110000;
-    localparam int H_ACTIVE=640;
-    localparam int V_ACTIVE=480;
-    localparam int BOARD_SIZE=256;
-    localparam bit PRINT_ALL_FRAMES=1;
-    localparam int HSYNC_TO_ACTIVE_CLKS=143;
-    localparam int VSYNC_TO_ACTIVE_LINES=35;
 //local variables
     int grid[4][4];
     int moved_grid[4][4];
@@ -37,6 +25,7 @@ class game_scoreboard extends uvm_scoreboard;
 //error counts
     int mon_diff_count,border_err_count;
     bit mon_diff_reported;
+
 
     function new(string name, uvm_component parent);
         super.new(name,parent);
@@ -128,4 +117,3 @@ class game_scoreboard extends uvm_scoreboard;
 
     endfunction
 endclass
-

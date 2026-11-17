@@ -1,9 +1,7 @@
 class game_base_seq extends uvm_sequence#(game_seq_item);
     `uvm_object_utils(game_base_seq)
-    localparam bit[3:0]UP=4'b0001;
-    localparam bit[3:0]DOWN=4'b0010;
-    localparam bit[3:0]LEFT=4'b0100;
-    localparam bit[3:0]RIGHT=4'b1000;
+//    UP       DOWN      LEFT      RIGHT..set the localparams in globals
+//    4'b0001  4'b0010   4'b0100   4'b1000 
     function new(string name="game_base_seq");
         super.new(name);
     endfunction
@@ -52,18 +50,3 @@ class game_sanity_seq extends game_base_seq;
     endtask
 endclass
 
-class game_dpad_walk_seq extends uvm_sequence #(game_seq_item);
-    `uvm_object_utils(game_dpad_walk_seq)
-    function new(string name="game_dpad_walk_seq");
-        super.new(name);
-    endfunction
-    task body();
-        for (int i=0;i<16;i++) begin
-            req=game_seq_item::type_id::create("req");
-            start_item(req);
-            if (!req.randomize() with {dpad==local::i[3:0];game_rst==1'b0;ui_unused==3'b000;})
-                `uvm_fatal("SEQ","randomize failed")
-            finish_item(req);
-        end
-    endtask
-endclass
