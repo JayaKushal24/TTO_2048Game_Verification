@@ -30,6 +30,8 @@ class game_monitor extends uvm_monitor;
       item.uio_out=vif.mon_cb.uio_out;
       item.uio_oe=vif.mon_cb.uio_oe;
       ap.write(item);
+      `uvm_info("MONITOR",$sformatf("rst_n:%0b|ena:%0b|ui_unused:%03b|game_rst:%0b|dpad:%04b|uio_in:%08b| vsync:%0b|hsync:%0b|RGB:%06b|uio_out:%08b|uio_oe:%08b",
+		                    item.rst_n,item.ena,item.ui_unused,item.game_rst,item.dpad,item.uio_in,item.vsync,item.hsync,{item.red,item.green,item.blue},item.uio_out,item.uio_oe),UVM_FULL)
     end
   endtask
 endclass

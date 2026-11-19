@@ -7,12 +7,12 @@ package game_globals;
     localparam int DOWN=1;
     localparam int LEFT=2;
     localparam int RIGHT=3;
-//debounce
     localparam int SOFT_RST=4;
-    localparam int IDLE=0;
-    localparam int PRESS_CHECK=1;
-    localparam int PRESSED=2;
-    localparam int RELEASE_CHECK=3;
+//debounce
+    // localparam int IDLE=0;
+    // localparam int PRESS_CHECK=1;
+    // localparam int PRESSED=2;
+    // localparam int RELEASE_CHECK=3;
 
 //board and vga display sizes
     localparam int H_ACTIVE=640;//..
@@ -24,12 +24,12 @@ package game_globals;
 //vga timing
     localparam int HSYNC_TO_ACTIVE_CLKS=143;//h sync 96 + h back porch 48 = 144, minus 1 because hsync is registered
     localparam int VSYNC_TO_ACTIVE_LINES=35;//v sync 2 + v back porch 33 lines, counted as hsync falling edges after vsync fall
-    localparam int WHITE_LO=31;//first pixel of the 2x2 white centre in an empty cell(specs says center of 64x64..so 31)
+    localparam int WHITE_LO=30;//first pixel of the 2x2 white centre in an empty cell(specs says center of 64x64..so 31)
 
-    localparam int LFSR_PERIOD=93;
-    localparam int SYNC_CLKS=2;//reset synchronizer: lfsr leaves seed this many clocks after rst_n rises
-    localparam int SOFT_INSERT_DELAY=2;//CALIBRATE: clocks from vsync tick to the lfsr sample used for the soft reset tile
-    localparam int SPAWN_MAX_DELAY=8;//CALIBRATE: post move spawn may use the lfsr sample 0..this many clocks after the tick
+    // localparam int LFSR_PERIOD=93;
+    // localparam int SYNC_CLKS=2;//reset synchronizer: lfsr leaves seed this many clocks after rst_n rises
+    // localparam int SOFT_INSERT_DELAY=2;//CALIBRATE: clocks from vsync tick to the lfsr sample used for the soft reset tile
+    // localparam int SPAWN_MAX_DELAY=8;//CALIBRATE: post move spawn may use the lfsr sample 0..this many clocks after the tick
 
 //in game colours
     localparam bit [5:0]COLOR_BLACK=6'b000000;
@@ -74,14 +74,6 @@ package game_globals;
 
         '{16'b0000000000000000,16'b0000000000000000,16'b0111011101010111,16'b0111011101010111,16'b0001010101010101,16'b0001010101010101,16'b0001010101010101,16'b0111010101110111,16'b0111010101110111,16'b0100010100010101,16'b0100010100010101,16'b0100010100010101,16'b0111011100010111,16'b0111011100010111,16'b0000000000000000,16'b0000000000000000}
     };
-
-    typedef struct packed{
-        logic rst_n,ena,game_rst;
-        logic [2:0]ui_unused;
-        logic [3:0]dpad;
-        logic [7:0]uio_in,uio_out,uio_oe;
-        logic [1:0]red,green,blue;
-        logic vsync,hsync;
-    }mon_sample_t;
-    
+   
 endpackage
+

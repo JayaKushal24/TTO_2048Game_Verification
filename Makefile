@@ -4,6 +4,7 @@ SIMV=./simv
 
 TOP=game_tb_top
 TEST?=game_sanity_test
+VERB?=UVM_MEDIUM
 
 VERDI_PLI=$(VERDI_HOME)/share/PLI/VCS/LINUX64
 FSDB_FLAGS=-P $(VERDI_PLI)/novas.tab $(VERDI_PLI)/pli.a
@@ -25,7 +26,7 @@ compile:
 	$(VCS) $(VCS_FLAGS) $(FSDB_FLAGS) $(INC_DIRS) $(DESIGN_FILES) $(TB_FILES) -top $(TOP) -o simv -l compile.log
 
 run: compile
-	$(SIMV) +UVM_TESTNAME=$(TEST) +UVM_VERBOSITY=UVM_MEDIUM -l sim.log
+	$(SIMV) +UVM_TESTNAME=$(TEST) +UVM_VERBOSITY=$(VERB) -l $(TEST).log
 
 collect:
 	mkdir -p dut_frames
@@ -33,4 +34,4 @@ collect:
 
 clean:
 	rm -rf dut_frames frames frame_*.bin simv simv.daidir csrc *.log *.vpd *.vcd *.fsdb *.key DVEfiles *.vdb vc_hdrs.h verdi_config_file
-	rm -rf verdiLog novas.conf	
+	rm -rf verdiLog novas.conf game.fsdb*	

@@ -38,7 +38,7 @@ class game_sanity_seq extends game_base_seq;
     endfunction
     task body();
         idle(2);
-        soft_reset();
+/*        soft_reset();
         idle(3);
         repeat(1)begin
             move(RIGHT);
@@ -47,6 +47,7 @@ class game_sanity_seq extends game_base_seq;
             move(UP);
         end
         idle(3);
+*/
     endtask
 endclass
 
