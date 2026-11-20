@@ -11,7 +11,7 @@ class game_scoreboard extends uvm_scoreboard;
     bit [3:0]dir_failed;
     bit game_won,game_lost;
     int lfsr_clks;
-    bit prev_valid;
+    bit prev_valid,once;
     bit[6:0] lfsr;
     bit soft_rst_set;
     bit more_tiles_gen;//more_tiles_gen..used to keep track whether a new tile will pop up or not
@@ -150,6 +150,7 @@ class game_scoreboard extends uvm_scoreboard;
             line_active=0;
             debounced_and_moved(t);//once a frame is over,now comparing whether its correct or not
             //here need to figure out how to verify the free running lfsr
+            once=1;
         end
         if(frame_started)begin
             if(hsync_prev===1'b1&&t.hsync===1'b0)begin//hsync fall..new line starts
@@ -191,6 +192,11 @@ class game_scoreboard extends uvm_scoreboard;
             border_err_count++;
             `uvm_error("SCO_BORDER",$sformatf("frame %0d (x=%0d,y=%0d): border=%b exp=%b (won=%0b lost=%0b)",frame_num,hpos,vpos,px,exp_border(),game_won,game_lost))
         end
+        if(outside_board && once)begin
+            `uvm_info("SCO_GAME_STATUS",$sformatf("frame %0d (won=%0b lost=%0b)",frame_num,game_won,game_lost),UVM_LOW)
+            once=0;
+        end
+
     endfunction
 
     function void debounced_and_moved(game_seq_item t);//working..need to intergrate it
