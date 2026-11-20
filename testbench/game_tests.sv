@@ -24,6 +24,16 @@ class game_base_test extends uvm_test;
     endtask
 endclass
 
+class game_hard_reset_test extends game_base_test;
+    `uvm_component_utils(game_hard_reset_test)
+    function new(string name,uvm_component parent);
+        super.new(name,parent);
+    endfunction
+    virtual task run_stimulus(uvm_phase phase);
+        game_hard_rst_seq seq=game_hard_rst_seq::type_id::create("seq");
+        seq.start(env.act_agent.seqr);
+    endtask
+endclass
 
 class game_sanity_test extends game_base_test;
     `uvm_component_utils(game_sanity_test)
@@ -35,3 +45,38 @@ class game_sanity_test extends game_base_test;
         seq.start(env.act_agent.seqr);
     endtask
 endclass
+
+class game_random_test extends game_base_test;
+    `uvm_component_utils(game_random_test)
+    function new(string name,uvm_component parent);
+        super.new(name,parent);
+    endfunction
+    virtual task run_stimulus(uvm_phase phase);
+        game_random_seq seq=game_random_seq::type_id::create("seq");
+        seq.start(env.act_agent.seqr);
+    endtask
+endclass
+
+
+class game_priority_test  extends game_base_test;
+    `uvm_component_utils(game_priority_test)
+    function new(string name,uvm_component parent);
+        super.new(name,parent);
+    endfunction
+    virtual task run_stimulus(uvm_phase phase);
+        game_priority_seq seq=game_priority_seq::type_id::create("seq");
+        seq.start(env.act_agent.seqr);
+    endtask
+endclass
+
+class game_no_soft_rst_test extends game_base_test;
+    `uvm_component_utils(game_no_soft_rst_test)
+    function new(string name,uvm_component parent);
+        super.new(name,parent);
+    endfunction
+    virtual task run_stimulus(uvm_phase phase);
+        game_no_soft_reset_seq seq=game_no_soft_reset_seq::type_id::create("seq");
+        seq.start(env.act_agent.seqr);
+    endtask
+endclass
+
