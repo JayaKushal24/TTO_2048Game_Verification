@@ -1,0 +1,29 @@
+//date:22_11_2026
+
+need to report(to design)
+
+code coverage:
+1.debounce_top.v:
+dead code@line number:109-117..in module instatiation, these bits are hardcoded to 0
+solution:so removing these shdnt cause issue.else statement will take care
+snippet"
+109        1/1                  else if (i[6]) begin
+110        0/1     ==>              y = 3'd1;
+111                             end
+112        1/1                  else if (i[5]) begin
+113        0/1     ==>              y = 3'd2;
+114                             end
+115        1/1                  else if (i[4]) begin
+116        0/1     ==>              y = 3'd3;
+"
+
+2.in muxes module:
+line:155,unable to hit..
+solution:if line 151 is removed ,default will take care of 2'b00 and any x propagation internally
+149                         always @(*) begin
+150        1/1                  case(sel[1:0])
+151        1/1                      2'b00: button_selected = btns[3];
+152        1/1                      2'b01: button_selected = btns[2];
+153        1/1                      2'b10: button_selected = btns[1];
+154        1/1                      2'b11: button_selected = btns[0];
+155        0/1     ==>              default: button_selected = btns[3];

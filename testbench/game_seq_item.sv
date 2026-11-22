@@ -15,9 +15,9 @@ class game_seq_item extends uvm_sequence_item;
 	// logic [5:0]frame[480][640];
 	
 	constraint c_game_rst{soft game_rst==1'b0;}
-	constraint c_ui_unused{soft ui_unused==3'b000;}
-	constraint c_uio_in{soft uio_in==8'h00;}
-	constraint c_ena{soft ena==1'b1;}
+	// constraint c_ui_unused{soft ui_unused==3'b000;}
+	// constraint c_uio_in{soft uio_in==8'h00;}
+	constraint c_ena{soft ena dist{1:=85,0:=15};}
 	
 	`uvm_object_utils(game_seq_item)
 	function new(string name = "game_seq_item");
