@@ -1,18 +1,13 @@
 package game_globals;
 
 //to create bin files for each frame(for python)
-    localparam bit PRINT_ALL_FRAMES=1;
+    localparam bit PRINT_ALL_FRAMES=0;
 //directions
     localparam int UP=0;
     localparam int DOWN=1;
     localparam int LEFT=2;
     localparam int RIGHT=3;
     localparam int SOFT_RST=4;
-//debounce
-    // localparam int IDLE=0;
-    // localparam int PRESS_CHECK=1;
-    // localparam int PRESSED=2;
-    // localparam int RELEASE_CHECK=3;
 
 //board and vga display sizes
     localparam int H_ACTIVE=640;//..
@@ -24,12 +19,7 @@ package game_globals;
 //vga timing
     localparam int HSYNC_TO_ACTIVE_CLKS=143;//h sync 96 + h back porch 48 = 144, minus 1 because hsync is registered
     localparam int VSYNC_TO_ACTIVE_LINES=35;//v sync 2 + v back porch 33 lines, counted as hsync falling edges after vsync fall
-    localparam int WHITE_LO=30;//first pixel of the 2x2 white centre in an empty cell(specs says center of 64x64..so 31)
-
-    // localparam int LFSR_PERIOD=93;
-    // localparam int SYNC_CLKS=2;//reset synchronizer: lfsr leaves seed this many clocks after rst_n rises
-    // localparam int SOFT_INSERT_DELAY=2;//CALIBRATE: clocks from vsync tick to the lfsr sample used for the soft reset tile
-    // localparam int SPAWN_MAX_DELAY=8;//CALIBRATE: post move spawn may use the lfsr sample 0..this many clocks after the tick
+    localparam int WHITE_LO=30;//in spec v1.7..changed to (30,30)(30,31)(31,30)(31,31)..in v1.6 it was center
 
 //in game colours
     localparam bit [5:0]COLOR_BLACK=6'b000000;

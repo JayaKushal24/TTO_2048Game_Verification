@@ -1,4 +1,13 @@
+// Code your testbench here
+// or browse Examples
 //`timescale 1ns/1ps
+
+
+// compile
+// -sverilog -timescale=1ns/1ps +vcs+flush+all -debug_access+w
+
+// run
+// +UVM_TESTNAME=game_hard_reset_test +UVM_TIMEOUT=900000000000000,YES +UVM_VERBOSITY=UVM_LOW +ntb_random_seed=1
 
 `include "game_interface.sv"
 `include "game_globals.sv"
@@ -23,6 +32,7 @@ module game_tb_top;
         @(negedge clk);//async
         rst_n=1'b1;
     end
+  
     game_interface vif(.clk(clk),.rst_n(rst_n));
     tt_um_2048 dut(
         .clk(clk),.rst_n(rst_n),
@@ -31,7 +41,7 @@ module game_tb_top;
     );
     initial begin 
         uvm_config_db#(virtual game_interface)::set(null,"*","vif",vif);
-        run_test("game_sanity_test");
+        run_test();
     end
     initial begin
     	$fsdbDumpfile("game.fsdb");
