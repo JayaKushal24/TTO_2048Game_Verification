@@ -3,8 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-//DV_HANDOFF V1
-
+//DV_HANDOFF V2
 `default_nettype none
 
 module tt_um_2048 (

@@ -1,4 +1,4 @@
-//DV_HANDOFF V1
+//DV_HANDOFF V2
 
 module randomizer(
     input wire clk,

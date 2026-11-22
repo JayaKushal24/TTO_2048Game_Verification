@@ -1,6 +1,6 @@
 // Code your design here
 `timescale 1ns/1ps
-//DV_HANDOFF V1
+//DV_HANDOFF V2
 
 `include "reset_sync.v"
 `include "debounce_top.v"

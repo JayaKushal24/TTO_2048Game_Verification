@@ -1,5 +1,6 @@
 `default_nettype none
-//DV_HANDOFF V1
+//DV_HANDOFF V2
+
 module debouncer (
     input wire clk,
     input wire rst_n,

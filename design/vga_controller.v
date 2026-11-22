@@ -1,5 +1,6 @@
 `default_nettype none
-//DV_HANDOFF V1
+//DV_HANDOFF V2
+
 module vga_controller(
   input wire [9:0] pix_x, pix_y,
   input wire video_active, won, lost,
