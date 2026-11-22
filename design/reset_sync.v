@@ -1,3 +1,5 @@
+//DV_HANDOFF V1
+
 module reset_sync(
     input wire in_rst,
     output wire out_rst,
@@ -19,4 +21,3 @@ always@(posedge clk, negedge in_rst)begin
 end
 assign out_rst=reset_sync02;
 endmodule
-

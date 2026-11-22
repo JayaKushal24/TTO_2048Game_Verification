@@ -1,6 +1,6 @@
 `ifndef HVSYNC_GENERATOR_H
 `define HVSYNC_GENERATOR_H
-
+//DV_HANDOFF V1
 /*
 Video sync generator, used to drive a VGA monitor.
 Timing from: https://en.wikipedia.org/wiki/Video_Graphics_Array
@@ -67,4 +67,3 @@ module hvsync_generator(clk, reset, hsync, vsync, display_on, hpos, vpos);
 endmodule
 
 `endif
-

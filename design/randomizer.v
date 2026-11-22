@@ -1,3 +1,5 @@
+//DV_HANDOFF V1
+
 module randomizer(
     input wire clk,
     input wire rst_n,//active now reset
@@ -28,4 +30,3 @@ begin
     rand_regr={rand_reg[5:0],xoring};
 end
 endmodule
-
