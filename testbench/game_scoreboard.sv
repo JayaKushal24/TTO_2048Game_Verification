@@ -5,16 +5,17 @@ class game_scoreboard extends uvm_scoreboard;
     uvm_analysis_imp_act #(game_seq_item, game_scoreboard)act_imp;
     uvm_analysis_imp_pas #(game_seq_item, game_scoreboard)pas_imp;
 //local variables
-    int grid[4][4];
-    int moved_grid[4][4];//using this matrix to just move and merge the tiles and then again store in grid
-    int dut_replicated_grid[4][4];
+    bit [3:0]grid[4][4];
+    bit [3:0]moved_grid[4][4];//using this matrix to just move and merge the tiles and then again store in grid
+    bit [3:0]dut_replicated_grid[4][4];
     bit [3:0]dir_failed;
     bit game_won,game_lost;
     int lfsr_clks;
     bit prev_valid,once;
     bit[6:0] lfsr;
     bit soft_rst_set;
-    bit more_tiles_gen;//more_tiles_gen..used to keep track whether a new tile will pop up or not
+    bit more_tiles_gen;//used to keep track whether a new tile will pop up or not
+  	bit prev_soft_rst;
 
 //debounce related varibales
     int deb_button;
@@ -44,7 +45,7 @@ class game_scoreboard extends uvm_scoreboard;
     endfunction
 
 //to load the scoreboard model with a specific grid..to chnage the model state from test
-    function void load_model(int g[4][4]);
+    function void load_model(bit[3:0]g[4][4]);
         grid=g;
     endfunction
 
@@ -65,6 +66,7 @@ class game_scoreboard extends uvm_scoreboard;
         more_tiles_gen=0;
         soft_rst_set=0;
         pixel_error=0;
+      prev_soft_rst=0;
     endfunction
 
     function int check_priority(game_seq_item t);
@@ -104,9 +106,6 @@ class game_scoreboard extends uvm_scoreboard;
         end
     endfunction
 
-    // function mon_sample_t pack_item(game_seq_item t);//creating seq_item type everytime,it is taking more time, so packing it into a struct and pushing it into queue
-    //     return '{t.rst_n,t.ena,t.game_rst,t.ui_unused,t.dpad,t.uio_in,t.uio_out,t.uio_oe,t.red,t.green,t.blue,t.vsync,t.hsync};
-    // endfunction
 
     function void dump_frame();
         int fd;
@@ -141,6 +140,7 @@ class game_scoreboard extends uvm_scoreboard;
         // compare_mon();
         if(t.rst_n!==1'b1)begin
             reset_model();
+            `uvm_info("SCO_RESET",$sformatf("GOT RESET AT T=%t",$time),UVM_LOW)
             return;
         end
         lfsr_clks++;
@@ -190,10 +190,10 @@ class game_scoreboard extends uvm_scoreboard;
         bit outside_board=!(hpos>=BOARD_X && hpos< BOARD_X+BOARD_SIZE && vpos>=BOARD_Y && vpos<BOARD_Y+BOARD_SIZE);
         if (outside_board && px!==exp_border()) begin
             border_err_count++;
-            `uvm_error("SCO_BORDER",$sformatf("frame %0d (x=%0d,y=%0d): border=%b exp=%b (won=%0b lost=%0b)",frame_num,hpos,vpos,px,exp_border(),game_won,game_lost))
+            `uvm_error("SCO_BORDER",$sformatf("frame %0d (x=%0d,y=%0d): border=%b exp=%b (won=%0b lost=%0b)",frame_num+1,hpos,vpos,px,exp_border(),game_won,game_lost))
         end
         if(outside_board && once)begin
-            `uvm_info("SCO_GAME_STATUS",$sformatf("frame %0d (won=%0b lost=%0b)",frame_num,game_won,game_lost),UVM_LOW)
+          `uvm_info("SCO_GAME_STATUS",$sformatf("frame %0d (won=%0b lost=%0b)",frame_num+1,game_won,game_lost),UVM_LOW)
             once=0;
         end
 
@@ -210,6 +210,8 @@ class game_scoreboard extends uvm_scoreboard;
             game_won=0;
             dir_failed=0;
             soft_rst_set=1;
+            game_lost=0;//..
+          	prev_soft_rst=1;
             foreach(moved_grid[r,c])
                 moved_grid[r][c]=0;
         end
@@ -221,6 +223,7 @@ class game_scoreboard extends uvm_scoreboard;
             end
             else dir_failed[final_step]=1;
         end
+    //   if(prev_soft_rst)
         game_lost=(dir_failed==4'hF);
     endfunction
 
