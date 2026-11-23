@@ -10,9 +10,9 @@ SEED?=1
 
 # Regression configuration
 # TESTS?=game_hard_reset_test  game_no_soft_rst_test game_single_tile_merge_test   game_win_test
-TESTS?=game_hard_reset_test game_sanity_test game_no_soft_rst_test game_debounce_test game_single_tile_merge_test game_random_test game_priority_test \
-      game_corner_pri_test game_lost_test game_win_test game_dir_corner_test game_win_corner1_test game_win_corner2_test game_win_corner3_test  \
-	  game_win_corner4_test game_lost_test_full_grid
+TESTS?=game_hard_reset_test game_no_soft_rst_test game_sanity_test game_debounce_test game_single_tile_merge_test game_random_test game_priority_test \
+      game_corner_pri_test game_lost_test game_all_merging_test game_win_test game_dir_corner_test game_win_corner1_test game_win_corner2_test \
+	  game_win_corner3_test game_win_corner4_test game_lost_test_full_grid
 SEEDS?=1
 
 # Coverage configuration
@@ -20,12 +20,14 @@ COV_METRICS=line+cond+branch+tgl+fsm+assert
 COV_DIR=regression_cov
 MERGED_COV=merged_cov/merged
 COV_REPORT=coverage_report
+COV_EXCLUDE=coverage_exclude.cfg
 
 VERDI_PLI=$(VERDI_HOME)/share/PLI/VCS/LINUX64
 FSDB_FLAGS=-P $(VERDI_PLI)/novas.tab $(VERDI_PLI)/pli.a
 
 VCS_FLAGS=-full64 -sverilog -ntb_opts uvm-1.2 \
-          -debug_access+all -kdb -timescale=1ns/1ps
+          -debug_access+all -kdb -timescale=1ns/1ps \
+          -cm_hier $(COV_EXCLUDE)
 
 INC_DIRS=+incdir+./design \
          +incdir+./testbench
@@ -62,13 +64,6 @@ run: compile
 		+vcs+lic+wait \
 	    -l logs/TEST_$(TEST)_$(SEED).log
 
-# ------------------------------------------------
-# Regression
-# ------------------------------------------------
-
-# ------------------------------------------------
-# Regression
-# ------------------------------------------------
 
 # ------------------------------------------------
 # Regression
@@ -120,7 +115,8 @@ coverage:
 	    -dir ./compile_cov.vdb ./$(COV_DIR)/*.vdb \
 	    -dbname $(MERGED_COV) \
 	    -report $(COV_REPORT) \
-	    -format both
+	    -format both \
+		-line nocasedef
 
 # ------------------------------------------------
 # Collect generated frames
@@ -140,8 +136,8 @@ clean:
 	rm -rf DVEfiles vc_hdrs.h verdi_config_file
 	rm -rf verdiLog novas.conf game.fsdb*
 	rm -rf $(COV_DIR) compile_cov.vdb
-	rm -rf merged_cov $(COV_REPORT)
 	rm -rf merged_cov.vdb  novas.rc  
+
 
 check:
 	ps -eaf | grep -i vcs 
