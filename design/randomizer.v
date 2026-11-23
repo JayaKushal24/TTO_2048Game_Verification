@@ -1,5 +1,4 @@
-//DV_HANDOFF V2
-
+//DV HANDOFF V3
 module randomizer(
     input wire clk,
     input wire rst_n,//active now reset
