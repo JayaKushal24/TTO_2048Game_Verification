@@ -16,6 +16,7 @@ class game_monitor extends uvm_monitor;
     item=game_seq_item::type_id::create("item");
     forever begin
       @(vif.mon_cb);
+    // item=game_seq_item::type_id::create("item");
       item.rst_n=vif.mon_cb.rst_n;
       item.ena=vif.mon_cb.ena;
       item.ui_unused=vif.mon_cb.ui_in[7:5];
