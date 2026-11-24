@@ -83,6 +83,7 @@ class game_scoreboard extends uvm_scoreboard;
         bit level;
         debounce_step=-1;
         btn=check_priority(t);
+        `uvm_info("SCO_VALID_MOVE",$sformatf("current input is %d..not valid yet",btn),UVM_LOW)
         if(deb_button<0)begin
             if(btn>=0)deb_button=btn;//storing initial button pressed..to check for the second tick
         end
@@ -94,9 +95,10 @@ class game_scoreboard extends uvm_scoreboard;
                     deb_count=0;
                     debounce_step=deb_button;
                 end
-                else deb_button=-1;
+                else deb_button=btn;
             end
-            else if(level)deb_count=0;//old value still held..it not supposed to consider the same old value again
+            // else if(level)deb_count=0;//old value still held..it not supposed to consider the same old value again
+            else if(btn>=0)deb_count=0;//old value still held..it not supposed to consider the same old value again
             else if(!deb_count)deb_count=1;//first released flag
             else begin//second released flag
                 deb_pressed=0;
@@ -203,6 +205,7 @@ class game_scoreboard extends uvm_scoreboard;
         bit moved;
         int final_step;
         final_step=debounce_step(t);
+        `uvm_info("SCO_VALID_MOVE",$sformatf("valid input is %d..applying this move to sco's grid",final_step),UVM_LOW)
         moved_grid=grid;
         soft_rst_set=0;
         more_tiles_gen=0;

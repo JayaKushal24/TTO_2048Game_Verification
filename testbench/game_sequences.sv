@@ -94,6 +94,7 @@ class game_debounce_seq extends game_base_seq;
         press(4'b0010,1);//DOWN
         press(4'b0001,1);//UP
         press(4'b1000,1);//RIGHT
+        // idle(3);//IDLE
         press(4'b1000,1);//RIGHT
         press(4'b1000,1);//RIGHT
         idle(1);//IDLE
