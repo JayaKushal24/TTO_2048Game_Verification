@@ -146,7 +146,9 @@ module mux(
             2'b01: button_selected = btns[2];
             2'b10: button_selected = btns[1];
             2'b11: button_selected = btns[0];
+            //VCS coverage off
             default: button_selected = btns[3];
+            //VCS coverage on
         endcase
     end
     

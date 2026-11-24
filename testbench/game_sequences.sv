@@ -21,12 +21,21 @@ class game_base_seq extends uvm_sequence#(game_seq_item);
     task press(bit[3:0]dp,int n=3);
         drive(dp,1'b0,n);      
     endtask
-  task soft_reset(int n=3);
+    task soft_reset(int n=3);
         drive(4'b0000,1'b1,n);
     endtask
-  task move(bit[3:0]dp,int hold=2,int gap=2);
+    task move(bit[3:0]dp,int hold=2,int gap=2);
         press(dp,hold);
         idle(gap);
+    endtask
+    task hard_reset(int hold=5);
+        game_seq_item rst_req=game_seq_item::type_id::create("rst_req");
+        start_item(rst_req);
+        if(!rst_req.randomize()with{dpad==4'b0000;game_rst==1'b0;ena==1'b1;})
+            `uvm_fatal("SEQ","randomize failed")
+        rst_req.rst_n=1'b0;
+        rst_req.hard_rst_hold=hold;
+        finish_item(rst_req);
     endtask
     task body();
     //will be overridden by child
@@ -71,8 +80,16 @@ class game_debounce_seq extends game_base_seq;
     task body();
         idle(2);
         soft_reset();
-      idle(2);
+        idle(2);
+        press(4'b1000,3);//RIGHT
+        hard_reset();//to get coverage..s2 to s0
+        idle(3);
+        soft_reset();
+        idle(2);
         press(4'b1000,1);//RIGHT
+        idle(3);//IDLE
+        press(4'b1000,1);//RIGHT
+        idle(1);//IDLE
         press(4'b0100,1);//LEFT
         press(4'b0010,1);//DOWN
         press(4'b0001,1);//UP
@@ -211,16 +228,7 @@ class game_hard_reset_seq extends game_base_seq;
         super.new(name);
     endfunction
     task body();
-        req = game_seq_item::type_id::create("req");
-        start_item(req);
-        req.rst_n=0;
-        req.ena=1;
-        finish_item(req);
-        #100ns;
-        start_item(req);
-        req.rst_n=1;
-        req.ena=1;
-        finish_item(req);
+        hard_reset();
     endtask
 endclass
 
@@ -356,6 +364,35 @@ class game_lost_test_full_seq extends game_base_seq;
         move(4'b0010);//DOWN
         move(4'b0100);//LEFT
         move(4'b1000);//RIGHT
+        idle(3);
+    endtask
+endclass
+
+
+//normal game..hard reset in the middle..soft reset..normal again
+class game_mid_reset_seq extends game_base_seq;
+    `uvm_object_utils(game_mid_reset_seq)
+    bit do_soft=1;
+    function new(string name="game_mid_reset_seq");
+        super.new(name);
+    endfunction
+    task body();
+        idle(2);
+        soft_reset();
+        idle(3);
+        move(4'b1000);//RIGHT
+        move(4'b0100);//LEFT
+        move(4'b0010);//DOWN
+        hard_reset();
+        idle(2);
+        if(do_soft)begin
+            soft_reset();
+            idle(3);
+        end
+        move(4'b0001);//UP
+        move(4'b1000);//RIGHT
+        move(4'b0100);//LEFT
+        move(4'b0010);//DOWN
         idle(3);
     endtask
 endclass

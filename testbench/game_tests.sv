@@ -367,3 +367,15 @@ class game_lost_test_full_grid extends game_base_test;
         seq.start(env.act_agent.seqr);
     endtask
 endclass
+
+
+class game_mid_reset_test extends game_base_test;
+    `uvm_component_utils(game_mid_reset_test)
+    function new(string name,uvm_component parent);
+        super.new(name,parent);
+    endfunction
+    virtual task run_stimulus(uvm_phase phase);
+        game_mid_reset_seq seq=game_mid_reset_seq::type_id::create("seq");
+        seq.start(env.act_agent.seqr);
+    endtask
+endclass

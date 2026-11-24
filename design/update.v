@@ -239,6 +239,7 @@ always@(*) begin//updater logic
                         now_colsr=now_cols;
                         now_rowr=now_rows;
                 end
+                //VCS coverage off
                 default:begin
                         stater=FINDZ;
                         trav_colsr=trav_cols;
@@ -246,6 +247,7 @@ always@(*) begin//updater logic
                         now_colsr=now_cols;
                         now_rowr=now_rows;
                 end
+                //VCS coverage on
                 endcase
         end
         FINDCOMPANION:begin
@@ -294,6 +296,7 @@ always@(*) begin//updater logic
                         now_colsr=colorrow?now_cols:res[1:0];
                         now_rowr=colorrow?res[1:0]:now_rows;
                 end
+                //VCS coverage off
                 default:begin//glitch
                         stater=FINDCOMPANION;
                         trav_colsr=trav_cols;
@@ -301,6 +304,7 @@ always@(*) begin//updater logic
                         now_colsr=now_cols;
                         now_rowr=now_rows;
                 end
+                //VCS coverage on
                 endcase
         end
         UPDATENOW:begin//its entry is always companion found
