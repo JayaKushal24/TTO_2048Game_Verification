@@ -13,6 +13,7 @@ class game_seq_item extends uvm_sequence_item;
 	logic [7:0]uio_oe;
 //capturing frame wise data in monitor
 	// logic [5:0]frame[480][640];
+	int unsigned hard_rst_hold=5;
 	
 	constraint c_game_rst{soft game_rst==1'b0;}
 	// constraint c_ui_unused{soft ui_unused==3'b000;}

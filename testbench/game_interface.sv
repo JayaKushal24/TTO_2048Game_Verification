@@ -1,11 +1,12 @@
-interface game_interface(input logic clk,input logic rst_n);
+interface game_interface(input logic clk);
 	logic ena;
 	logic [7:0]ui_in;
 	logic [7:0]uio_in;
 	logic [7:0]uo_out;
 	logic [7:0]uio_out;
 	logic [7:0]uio_oe;
-// 	logic rst_n=0;
+	logic rst_n=0;
+
 	clocking drv_cb @(posedge clk);
 		default input #1step output #1;
 		output ena,ui_in,uio_in;

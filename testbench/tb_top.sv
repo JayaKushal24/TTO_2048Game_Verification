@@ -26,16 +26,16 @@ module game_tb_top;
         forever #(CLK_PERIOD_NS/2.0)clk=~clk;
     end
 
+    game_interface vif(.clk(clk));
     initial begin 
-        rst_n=1'b0;
+        vif.rst_n=1'b0;
         repeat(10)@(posedge clk);
         @(negedge clk);//async
-        rst_n=1'b1;
+        vif.rst_n=1'b1;
     end
   
-    game_interface vif(.clk(clk),.rst_n(rst_n));
     tt_um_2048 dut(
-        .clk(clk),.rst_n(rst_n),
+        .clk(clk),.rst_n(vif.rst_n),
         .ui_in(vif.ui_in),.uo_out(vif.uo_out),.uio_in(vif.uio_in),
         .uio_out(vif.uio_out),.uio_oe(vif.uio_oe),.ena(vif.ena)
     );
