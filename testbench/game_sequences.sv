@@ -28,15 +28,15 @@ class game_base_seq extends uvm_sequence#(game_seq_item);
         press(dp,hold);
         idle(gap);
     endtask
-    task hard_reset(int hold=5);
-        game_seq_item rst_req=game_seq_item::type_id::create("rst_req");
-        start_item(rst_req);
-        if(!rst_req.randomize()with{dpad==4'b0000;game_rst==1'b0;ena==1'b1;})
-            `uvm_fatal("SEQ","randomize failed")
-        rst_req.rst_n=1'b0;
-        rst_req.hard_rst_hold=hold;
-        finish_item(rst_req);
-    endtask
+    // task hard_reset(int hold=5);
+    //     game_seq_item rst_req=game_seq_item::type_id::create("rst_req");
+    //     start_item(rst_req);
+    //     if(!rst_req.randomize()with{dpad==4'b0000;game_rst==1'b0;ena==1'b1;})
+    //         `uvm_fatal("SEQ","randomize failed")
+    //     rst_req.rst_n=1'b0;
+    //     rst_req.hard_rst_hold=hold;
+    //     finish_item(rst_req);
+    // endtask
     task body();
     //will be overridden by child
     endtask
@@ -82,7 +82,7 @@ class game_debounce_seq extends game_base_seq;
         soft_reset();
         idle(2);
         press(4'b1000,3);//RIGHT
-        hard_reset();//to get coverage..s2 to s0
+        // hard_reset();//to get coverage..s2 to s0
         idle(3);
         soft_reset();
         idle(2);
@@ -220,16 +220,6 @@ class game_corner_pri_seq extends game_base_seq;
         press(4'b1000);//RIGHT
         press(4'b1000);//RIGHT
         idle(3);
-    endtask
-endclass
-
-class game_hard_reset_seq extends game_base_seq;
-    `uvm_object_utils(game_hard_reset_seq)
-    function new(string name="game_hard_reset_seq");
-        super.new(name);
-    endfunction
-    task body();
-        hard_reset();
     endtask
 endclass
 
@@ -375,29 +365,56 @@ endclass
 
 
 //normal game..hard reset in the middle..soft reset..normal again
-class game_mid_reset_seq extends game_base_seq;
-    `uvm_object_utils(game_mid_reset_seq)
-    bit do_soft=1;
-    function new(string name="game_mid_reset_seq");
+// class game_mid_reset_seq extends game_base_seq;
+//     `uvm_object_utils(game_mid_reset_seq)
+//     bit do_soft=1;
+//     function new(string name="game_mid_reset_seq");
+//         super.new(name);
+//     endfunction
+//     task body();
+//         idle(2);
+//         soft_reset();
+//         idle(3);
+//         move(4'b1000);//RIGHT
+//         move(4'b0100);//LEFT
+//         move(4'b0010);//DOWN
+//         hard_reset();
+//         idle(2);
+//         if(do_soft)begin
+//             soft_reset();
+//             idle(3);
+//         end
+//         move(4'b0001);//UP
+//         move(4'b1000);//RIGHT
+//         move(4'b0100);//LEFT
+//         move(4'b0010);//DOWN
+//         idle(3);
+//     endtask
+// endclass
+
+class game_fsm_move_seq extends game_base_seq;
+    `uvm_object_utils(game_fsm_move_seq)
+    function new(string name="game_fsm_move_seq");
         super.new(name);
     endfunction
     task body();
-        idle(2);
-        soft_reset();
-        idle(3);
-        move(4'b1000);//RIGHT
-        move(4'b0100);//LEFT
-        move(4'b0010);//DOWN
-        hard_reset();
-        idle(2);
-        if(do_soft)begin
-            soft_reset();
-            idle(3);
-        end
-        move(4'b0001);//UP
-        move(4'b1000);//RIGHT
-        move(4'b0100);//LEFT
-        move(4'b0010);//DOWN
+        idle(1);
+        move(4'b0100,3,2);//LEFT..held 3 items so debouncer sees 2 vsync falls
         idle(3);
     endtask
+endclass
+
+class game_fsm_rst_seq extends uvm_sequence#(game_rst_item);
+	`uvm_object_utils(game_fsm_rst_seq)
+	game_fsm_state_e state=ST_FINDZ;
+	function new(string name="game_fsm_rst_seq");
+		super.new(name);
+	endfunction
+	task body();
+		req=game_rst_item::type_id::create("req");
+		start_item(req);
+		if(!req.randomize()with{target_state==state;})
+			`uvm_fatal("SEQ","randomize failed")
+		finish_item(req);
+	endtask
 endclass
