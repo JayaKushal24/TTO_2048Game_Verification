@@ -1,5 +1,5 @@
 `default_nettype none
-//DV HANDOFF V4
+
 module debouncer (
     input wire clk,
     input wire rst_n,
@@ -98,7 +98,6 @@ module debouncer (
                 y = 1'b0;
             end
             //VCS coverage on
-
         endcase
     end
 endmodule
@@ -154,7 +153,6 @@ module mux(
             //VCS coverage off
             default: button_selected = btns[3];
             //VCS coverage on
-            
         endcase
     end
     

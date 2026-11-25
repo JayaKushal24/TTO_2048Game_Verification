@@ -1,5 +1,4 @@
 `default_nettype none
-//DV HANDOFF V4
 module update(
         input wire clk,
         input wire rst_n, // ACTIVE low Hard Reset
@@ -132,7 +131,7 @@ begin
                 cleared_bit<=1'b1;
                 srst_latched<=1'b0;//on next cycle it will insert a random
         end
-        else if(cleared_bit && ~srst_latched)begin
+        else if(~srst_latched)begin//after clearing state insert a rand value
                 grid[rand_pos[3:2]][rand_pos[1:0]]<={2'b0,shiftedtwo};//has to be changed all random insertion has to be chagned
                 srst_latched<=1'b1;
         end
@@ -257,13 +256,6 @@ always@(*) begin//updater logic
                 A_comp2=grid_trav;
                 B_comp2=grid_now;
                 case({comp1_out,comp2_out})
-                2'b11:begin//same value and its zero so fill out that zero
-                        stater=FINDZ;
-                        trav_colsr=trav_cols;
-                        trav_rowsr=trav_rows;
-                        now_colsr=now_cols;
-                        now_rowr=now_rows;
-                end
                 2'b10:begin//its zero at trav not at now
                         stater=UPDATETRAV;
                         trav_colsr=trav_cols;
@@ -297,7 +289,7 @@ always@(*) begin//updater logic
                 end
                 //VCS coverage off
                 default:begin//glitch
-                        stater=FINDCOMPANION;
+                        stater=FINDZ;
                         trav_colsr=trav_cols;
                         trav_rowsr=trav_rows;
                         now_colsr=now_cols;
@@ -439,7 +431,6 @@ always@(*) begin//updater logic
                         stater=LATCH_ST;
                 end
         end
-        //VCS coverage off
         default:begin
                 stater=LATCH_ST;
                 now_colsr=F1_COL;
@@ -447,7 +438,6 @@ always@(*) begin//updater logic
                 trav_colsr=F1_COL;
                 trav_rowsr=F1_ROW;
         end
-         //VCS coverage on
         endcase
 
         end

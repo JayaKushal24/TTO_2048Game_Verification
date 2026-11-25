@@ -4,7 +4,7 @@
  */
 
 `default_nettype none
-//DV HANDOFF V4
+
 module tt_um_2048 (
     input  wire [7:0] ui_in,    // Dedicated inputs: ui_in[7:5] -> unused, ui_in[4:0] -> {s_rst, right, left, down, up}
     output wire [7:0] uo_out,   // Dedicated outputs: uo_out[7:0] -> {hsync, B[0], G[0], R[0], vsync, B[1], G[1], R[1]}
