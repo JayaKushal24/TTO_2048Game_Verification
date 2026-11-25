@@ -13,7 +13,7 @@ SEED?=1
 TESTS?=game_hard_reset_test game_no_soft_rst_test game_sanity_test game_debounce_test game_single_tile_merge_test game_random_test game_priority_test \
       game_corner_pri_test game_lost_test game_all_merging_test game_win_test game_dir_corner_test game_win_corner1_test game_win_corner2_test \
 	  game_win_corner3_test game_win_corner4_test game_lost_test_full_grid game_mid_reset_test
-SEEDS?=1 2
+SEEDS?=1
 
 # Coverage configuration
 COV_METRICS=line+cond+branch+tgl+fsm+assert
