@@ -147,7 +147,7 @@ class game_lost_seq extends game_base_seq;
         idle(2);
         soft_reset();
         idle(3);
-    	repeat(38)begin//need to increase this
+    	repeat(34)begin//need to increase this
    	        move(4'b1000);//RIGHT
             move(4'b0100);//LEFT
             move(4'b0010);//DOWN
@@ -168,13 +168,13 @@ class game_random_normal_seq extends game_base_seq;
         idle(2);
         soft_reset();
         idle(2);
-      	repeat(1)begin
+      	repeat(20)begin
             repeat(2)begin//2 times for valid
                 req=game_seq_item::type_id::create("req");
                 start_item(req);
                 if(!req.randomize()with{
                     dpad inside{4'b1000,4'b0100,4'b0010,4'b0001};
-//                     game_rst dist{0:=95,1:=5};
+                    game_rst dist{0:=95,1:=5};
                     })
                     `uvm_fatal("SEQ","randomize failed")
                 finish_item(req);
@@ -364,6 +364,10 @@ class game_lost_test_full_seq extends game_base_seq;
         move(4'b0001);//UP
         move(4'b0010);//DOWN
         move(4'b0100);//LEFT
+        move(4'b1000);//RIGHT
+        idle(2);
+        soft_reset();
+        idle(2);
         move(4'b1000);//RIGHT
         idle(3);
     endtask

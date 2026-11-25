@@ -11,6 +11,7 @@
 
 `include "game_interface.sv"
 `include "game_globals.sv"
+`include "game_assertions.sv"
 `include "game_pkg.sv"
 
 module game_tb_top;
@@ -19,7 +20,7 @@ module game_tb_top;
     `include "uvm_macros.svh"
     localparam real CLK_PERIOD_NS=1000.0/25.175;
     logic clk;
-    logic rst_n;
+    // logic rst_n;
 
     initial begin 
         clk=1'b0;
@@ -33,12 +34,15 @@ module game_tb_top;
         @(negedge clk);//async
         vif.rst_n=1'b1;
     end
-  
+    bind tt_um_2048 game_assertions sva(.clk(clk),.rst_n(rst_n),
+        .ena(ena),.ui_in(ui_in),.uio_in(uio_in),
+        .uo_out(uo_out),.uio_out(uio_out),.uio_oe(uio_oe)
+        );
     tt_um_2048 dut(
         .clk(clk),.rst_n(vif.rst_n),
         .ui_in(vif.ui_in),.uo_out(vif.uo_out),.uio_in(vif.uio_in),
         .uio_out(vif.uio_out),.uio_oe(vif.uio_oe),.ena(vif.ena)
-    );
+        );
     initial begin 
         uvm_config_db#(virtual game_interface)::set(null,"*","vif",vif);
         run_test();

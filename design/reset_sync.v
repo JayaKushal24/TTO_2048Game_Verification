@@ -1,4 +1,4 @@
-//DV HANDOFF V3
+//DV HANDOFF V4
 module reset_sync(
     input wire in_rst,
     output wire out_rst,
