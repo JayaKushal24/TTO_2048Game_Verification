@@ -34,7 +34,15 @@ class game_base_seq extends uvm_sequence#(game_seq_item);
         if(!rst_req.randomize()with{dpad==4'b0000;game_rst==1'b0;ena==1'b1;})
             `uvm_fatal("SEQ","randomize failed")
         rst_req.rst_n=1'b0;
-        rst_req.hard_rst_hold=hold;
+        finish_item(rst_req);
+    endtask
+    task state_reset(game_fsm_state_e st,int hold=5);
+        game_seq_item rst_req=game_seq_item::type_id::create("rst_req");
+        start_item(rst_req);
+        if(!rst_req.randomize())
+            `uvm_fatal("SEQ","randomize failed")
+        rst_req.fsm_rst=1;
+        rst_req.t_state=st;
         finish_item(rst_req);
     endtask
     task body();
@@ -398,6 +406,27 @@ class game_mid_reset_seq extends game_base_seq;
         move(4'b1000);//RIGHT
         move(4'b0100);//LEFT
         move(4'b0010);//DOWN
+        idle(3);
+    endtask
+endclass
+
+class game_fsm_rst_seq extends game_base_seq;
+    `uvm_object_utils(game_fsm_rst_seq)
+    game_fsm_state_e t_state;
+    function new(string name="game_fsm_rst_seq");
+        super.new(name);
+    endfunction
+    task body();
+        state_reset(t_state);
+        idle(2);
+        soft_reset();
+        idle(2);
+        move(4'b0100,2);
+        move(4'b1000,2);
+        move(4'b0100,2);
+        move(4'b1000,2);
+        move(4'b0100,2);
+        move(4'b1000,2);
         idle(3);
     endtask
 endclass
