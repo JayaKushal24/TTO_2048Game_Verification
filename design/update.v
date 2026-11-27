@@ -431,6 +431,7 @@ always@(*) begin//updater logic
                         stater=LATCH_ST;
                 end
         end
+        //VCS coverage off
         default:begin
                 stater=LATCH_ST;
                 now_colsr=F1_COL;
@@ -438,6 +439,7 @@ always@(*) begin//updater logic
                 trav_colsr=F1_COL;
                 trav_rowsr=F1_ROW;
         end
+        //VCS coverage on
         endcase
 
         end
